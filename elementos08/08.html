@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <script>
+        function mudaVisibilidade(id) {
+            const elementoHTML = document.getElementById(id);
+
+            if (elementoHTML.className == "mostra") {
+                elementoHTML.className = "esconde";
+            } else {
+                elementoHTML.className = "mostra";
+            }
+        }
+
+        function mudaTodasVisibilidades() {
+            const listas = document.querySelectorAll("ol > li > ul");
+            const botao = document.getElementById("botaoTodos");
+
+            if (botao.innerText == "Expandir todos") {
+                listas.forEach(function(lista) {
+                    lista.className = "mostra";
+                });
+
+                botao.innerText = "Recolher todos";
+            } else {
+                listas.forEach(function(lista) {
+                    lista.className = "esconde";
+                });
+
+                botao.innerText = "Expandir todos";
+            }
+        }
+    </script>
+
+    <style>
+        .mostra {
+            display: block;
+        }
+
+        .esconde {
+            display: none;
+        }
+
+        .titulo {
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <button id="botaoTodos" onclick="mudaTodasVisibilidades()">
+        Expandir todos
+    </button>
+
+    <ol>
+        <li class="titulo" onclick="mudaVisibilidade('listaTeste1')">
+            Teste 1
+
+            <ul id="listaTeste1" class="mostra">
+                <li>bla</li>
+                <li>bla</li>
+                <li>bla</li>
+            </ul>
+        </li>
+
+        <li class="titulo" onclick="mudaVisibilidade('listaTeste2')">
+            Teste 2
+
+            <ul id="listaTeste2" class="mostra">
+                <li>ble</li>
+                <li>ble</li>
+                <li>ble</li>
+            </ul>
+        </li>
+    </ol>
+
+</body>
+</html>
