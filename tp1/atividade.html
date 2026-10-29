@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <title>Teste HTMX</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/htmx.org@2.0.7/dist/htmx.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/htmx-ext-json-enc@2.0.1/json-enc.js"></script>
+</head>
+
+<body hx-ext="json-enc">
+
+    <h1>Cadastro de Nomes</h1>
+
+    <!-- Salvar nome -->
+    <form hx-post="https://ola-tp1.onrender.com/nomes"
+          hx-target="#resposta"
+          hx-swap="innerHTML">
+
+        <input type="text" name="nome" placeholder="Digite um nome" required>
+        <button type="submit">Salvar</button>
+    </form>
+
+    <p id="resposta">Resposta do cadastro aparecerá aqui.</p>
+
+    <hr>
+
+    <!-- Listar nomes -->
+    <button hx-get="https://ola-tp1.onrender.com/nomes"
+            hx-target="#lista"
+            hx-swap="innerHTML">
+        Mostrar nomes
+    </button>
+
+    <p id="lista">Os nomes aparecerão aqui.</p>
+
+</body>
+</html>
